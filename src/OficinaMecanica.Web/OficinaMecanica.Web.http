@@ -1,0 +1,160 @@
+### =====================================================================
+### API REST - Oficina Mecânica
+### Execute a aplicação (dotnet run --project src/OficinaMecanica.Web)
+### e clique em "Send Request" acima de cada requisição
+### (VS Code com a extensão REST Client, Visual Studio ou Rider).
+### =====================================================================
+
+@host = http://localhost:5080
+
+### IDs criados pelos dados iniciais da migration
+@veiculoUno = a1b2c3d4-0001-4000-8000-000000000001
+@veiculoGol = a1b2c3d4-0002-4000-8000-000000000002
+@veiculoOnix = a1b2c3d4-0003-4000-8000-000000000003
+@ordemTrocaOleo = b1b2c3d4-0001-4000-8000-000000000001
+@ordemFreios = b1b2c3d4-0003-4000-8000-000000000003
+
+
+### =========================== ORDENS DE SERVIÇO (entidade filha) ===========================
+
+### GET - Lista todas as ordens de serviço (200 OK)
+GET {{host}}/api/OrdensServico
+Accept: application/json
+
+### GET - Busca por ID (200 OK)
+GET {{host}}/api/OrdensServico/{{ordemTrocaOleo}}
+Accept: application/json
+
+### GET - ID inexistente (404 Not Found)
+GET {{host}}/api/OrdensServico/00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+### POST - Cria uma nova ordem de serviço (201 Created)
+# "dataEntrada" é opcional: se não for enviada, assume a data de hoje.
+POST {{host}}/api/OrdensServico
+Content-Type: application/json
+
+{
+  "descricao": "Troca das pastilhas de freio dianteiras",
+  "valor": 350.00,
+  "veiculoId": "{{veiculoOnix}}"
+}
+
+### PUT - Atualiza uma ordem de serviço existente (200 OK)
+PUT {{host}}/api/OrdensServico/{{ordemTrocaOleo}}
+Content-Type: application/json
+
+{
+  "descricao": "Troca de óleo, filtro de óleo e filtro de ar",
+  "dataEntrada": "2026-12-01",
+  "valor": 230.00,
+  "veiculoId": "{{veiculoUno}}"
+}
+
+### DELETE - Remove uma ordem de serviço (204 No Content)
+DELETE {{host}}/api/OrdensServico/{{ordemFreios}}
+
+### DELETE - ID inexistente (404 Not Found)
+DELETE {{host}}/api/OrdensServico/00000000-0000-0000-0000-000000000000
+
+
+### ---------- Regras de negócio violadas (400 Bad Request) ----------
+
+### RN04 - Valor negativo
+POST {{host}}/api/OrdensServico
+Content-Type: application/json
+
+{
+  "descricao": "Serviço com valor inválido",
+  "valor": -50.00,
+  "veiculoId": "{{veiculoUno}}"
+}
+
+### RN05 - Data de entrada retroativa
+POST {{host}}/api/OrdensServico
+Content-Type: application/json
+
+{
+  "descricao": "Serviço com data retroativa",
+  "dataEntrada": "2020-01-01",
+  "valor": 100.00,
+  "veiculoId": "{{veiculoUno}}"
+}
+
+### RN06 - Veículo inexistente
+POST {{host}}/api/OrdensServico
+Content-Type: application/json
+
+{
+  "descricao": "Serviço para veículo que não existe",
+  "valor": 100.00,
+  "veiculoId": "00000000-0000-0000-0000-000000000000"
+}
+
+### Validação de entrada - descrição vazia
+POST {{host}}/api/OrdensServico
+Content-Type: application/json
+
+{
+  "descricao": "",
+  "valor": 100.00,
+  "veiculoId": "{{veiculoUno}}"
+}
+
+
+### =========================== VEÍCULOS (entidade pai) ===========================
+
+### GET - Lista todos os veículos (200 OK)
+GET {{host}}/api/Veiculos
+Accept: application/json
+
+### GET - Busca por ID (200 OK)
+GET {{host}}/api/Veiculos/{{veiculoUno}}
+Accept: application/json
+
+### POST - Cria um novo veículo (201 Created)
+POST {{host}}/api/Veiculos
+Content-Type: application/json
+
+{
+  "placa": "XYZ9A87",
+  "modelo": "Toyota Corolla",
+  "ano": 2021,
+  "proprietario": "Ana Beatriz Rocha"
+}
+
+### PUT - Atualiza um veículo existente (200 OK)
+PUT {{host}}/api/Veiculos/{{veiculoOnix}}
+Content-Type: application/json
+
+{
+  "placa": "QWE4567",
+  "modelo": "Chevrolet Onix Plus",
+  "ano": 2023,
+  "proprietario": "João Pedro Alves"
+}
+
+### RN01 - Excluir veículo com ordens de serviço vinculadas (400 Bad Request)
+DELETE {{host}}/api/Veiculos/{{veiculoUno}}
+
+### RN02 - Ano fora do limite (400 Bad Request)
+POST {{host}}/api/Veiculos
+Content-Type: application/json
+
+{
+  "placa": "AAA1111",
+  "modelo": "Ford Modelo T",
+  "ano": 1920,
+  "proprietario": "Teste"
+}
+
+### RN03 - Placa duplicada (400 Bad Request)
+POST {{host}}/api/Veiculos
+Content-Type: application/json
+
+{
+  "placa": "ABC1D23",
+  "modelo": "Outro carro",
+  "ano": 2020,
+  "proprietario": "Teste"
+}
