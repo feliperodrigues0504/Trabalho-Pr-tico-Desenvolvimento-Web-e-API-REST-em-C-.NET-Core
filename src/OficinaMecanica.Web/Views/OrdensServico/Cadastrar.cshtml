@@ -1,0 +1,65 @@
+@model CadastrarOrdemServicoViewModel
+
+@{
+    ViewData["Title"] = "Cadastrar Ordem de Serviço";
+    var veiculos = (SelectList)ViewBag.Veiculos;
+}
+
+<div class="row">
+    <div class="col-lg-7">
+        <h2>Cadastrar Ordem de Serviço</h2>
+        <hr />
+
+        @if (!veiculos.Any())
+        {
+            <div class="alert alert-warning">
+                Nenhum veículo cadastrado. Cadastre um veículo antes de abrir uma ordem de serviço.
+                <a asp-controller="Veiculos" asp-action="Cadastrar" class="alert-link">Cadastrar veículo</a>
+            </div>
+        }
+
+        <form asp-controller="OrdensServico" asp-action="Cadastrar" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="VeiculoId" class="form-label"></label>
+                <select asp-for="VeiculoId" asp-items="veiculos" class="form-select">
+                    <option value="">Selecione o veículo...</option>
+                </select>
+                <span asp-validation-for="VeiculoId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Descricao" class="form-label"></label>
+                <textarea asp-for="Descricao" class="form-control" rows="3"
+                          placeholder="Ex.: Troca de óleo e filtro"></textarea>
+                <span asp-validation-for="Descricao" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="DataEntrada" class="form-label"></label>
+                    <input asp-for="DataEntrada" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" />
+                    <div class="form-text">Não é permitido data retroativa.</div>
+                    <span asp-validation-for="DataEntrada" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Valor" class="form-label"></label>
+                    <input asp-for="Valor" type="number" step="0.01" class="form-control" placeholder="0.00" />
+                    <div class="form-text">Deve ser maior que zero.</div>
+                    <span asp-validation-for="Valor" class="text-danger"></span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-success">Salvar ordem de serviço</button>
+            <a asp-controller="OrdensServico" asp-action="Index" class="btn btn-secondary">Voltar</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,35 @@
+@model OrdemServicoResponseDto
+
+@{
+    ViewData["Title"] = "Excluir Ordem de Serviço";
+}
+
+<div class="row">
+    <div class="col-lg-7">
+        <h2>Excluir Ordem de Serviço</h2>
+        <hr />
+
+        <div class="alert alert-warning">
+            Tem certeza de que deseja excluir esta ordem de serviço?
+        </div>
+
+        <dl class="row">
+            <dt class="col-sm-4">Veículo</dt>
+            <dd class="col-sm-8">@Model.VeiculoModelo <span class="placa ms-1">@Model.VeiculoPlaca</span></dd>
+
+            <dt class="col-sm-4">Descrição</dt>
+            <dd class="col-sm-8">@Model.Descricao</dd>
+
+            <dt class="col-sm-4">Data de entrada</dt>
+            <dd class="col-sm-8">@Formatacao.Data(Model.DataEntrada)</dd>
+
+            <dt class="col-sm-4">Valor</dt>
+            <dd class="col-sm-8">@Formatacao.Moeda(Model.Valor)</dd>
+        </dl>
+
+        <form asp-controller="OrdensServico" asp-action="Excluir" asp-route-id="@Model.Id" method="post">
+            <button type="submit" class="btn btn-danger">Confirmar exclusão</button>
+            <a asp-controller="OrdensServico" asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>

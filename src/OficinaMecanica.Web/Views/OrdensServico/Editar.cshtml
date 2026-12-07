@@ -1,0 +1,57 @@
+@model EditarOrdemServicoViewModel
+
+@{
+    ViewData["Title"] = "Editar Ordem de Serviço";
+    var veiculos = (SelectList)ViewBag.Veiculos;
+}
+
+<div class="row">
+    <div class="col-lg-7">
+        <h2>Editar Ordem de Serviço</h2>
+        <hr />
+
+        <form asp-controller="OrdensServico" asp-action="Editar" asp-route-id="@Model.Id" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+            <input type="hidden" asp-for="Id" />
+
+            <div class="mb-3">
+                <label asp-for="VeiculoId" class="form-label"></label>
+                <select asp-for="VeiculoId" asp-items="veiculos" class="form-select">
+                    <option value="">Selecione o veículo...</option>
+                </select>
+                <span asp-validation-for="VeiculoId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Descricao" class="form-label"></label>
+                <textarea asp-for="Descricao" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Descricao" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="DataEntrada" class="form-label"></label>
+                    <input asp-for="DataEntrada" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" />
+                    <div class="form-text">Se alterada, não pode ser retroativa.</div>
+                    <span asp-validation-for="DataEntrada" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Valor" class="form-label"></label>
+                    <input asp-for="Valor" type="number" step="0.01" class="form-control" />
+                    <div class="form-text">Deve ser maior que zero.</div>
+                    <span asp-validation-for="Valor" class="text-danger"></span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Salvar alterações</button>
+            <a asp-controller="OrdensServico" asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

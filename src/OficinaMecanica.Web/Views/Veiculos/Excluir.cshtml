@@ -1,0 +1,43 @@
+@model VeiculoResponseDto
+
+@{
+    ViewData["Title"] = "Excluir Veículo";
+}
+
+<div class="row">
+    <div class="col-lg-7">
+        <h2>Excluir Veículo</h2>
+        <hr />
+
+        <div class="alert alert-warning">
+            Tem certeza de que deseja excluir este veículo?
+        </div>
+
+        @if (Model.QuantidadeOrdensServico > 0)
+        {
+            <div class="alert alert-danger">
+                Este veículo possui <strong>@Model.QuantidadeOrdensServico ordem(ns) de serviço</strong> vinculada(s).
+                Pela regra de negócio, a exclusão será bloqueada enquanto houver ordens de serviço.
+            </div>
+        }
+
+        <dl class="row">
+            <dt class="col-sm-4">Placa</dt>
+            <dd class="col-sm-8"><span class="placa">@Model.Placa</span></dd>
+
+            <dt class="col-sm-4">Modelo</dt>
+            <dd class="col-sm-8">@Model.Modelo</dd>
+
+            <dt class="col-sm-4">Ano</dt>
+            <dd class="col-sm-8">@Model.Ano</dd>
+
+            <dt class="col-sm-4">Proprietário</dt>
+            <dd class="col-sm-8">@Model.Proprietario</dd>
+        </dl>
+
+        <form asp-controller="Veiculos" asp-action="Excluir" asp-route-id="@Model.Id" method="post">
+            <button type="submit" class="btn btn-danger">Confirmar exclusão</button>
+            <a asp-controller="Veiculos" asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>

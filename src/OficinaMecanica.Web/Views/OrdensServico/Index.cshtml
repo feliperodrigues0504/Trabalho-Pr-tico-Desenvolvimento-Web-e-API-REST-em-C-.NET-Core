@@ -1,0 +1,61 @@
+@model IEnumerable<OrdemServicoResponseDto>
+
+@{
+    ViewData["Title"] = "Ordens de Serviço";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Ordens de Serviço</h2>
+    <a asp-controller="OrdensServico" asp-action="Cadastrar" class="btn btn-primary">+ Nova ordem de serviço</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Nenhuma ordem de serviço cadastrada.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Data de entrada</th>
+                    <th>Descrição</th>
+                    <th>Veículo</th>
+                    <th class="text-end">Valor</th>
+                    <th class="text-end">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ordem in Model)
+                {
+                    <tr>
+                        <td>@Formatacao.Data(ordem.DataEntrada)</td>
+                        <td>@ordem.Descricao</td>
+                        <td>
+                            @* Nome da entidade pai, carregado via .Include(o => o.Veiculo) *@
+                            <a asp-controller="Veiculos" asp-action="Detalhes" asp-route-id="@ordem.VeiculoId">
+                                @ordem.VeiculoModelo
+                            </a>
+                            <span class="placa ms-1">@ordem.VeiculoPlaca</span>
+                        </td>
+                        <td class="text-end">@Formatacao.Moeda(ordem.Valor)</td>
+                        <td class="text-end text-nowrap">
+                            <a asp-controller="OrdensServico" asp-action="Editar" asp-route-id="@ordem.Id"
+                               class="btn btn-sm btn-warning">Editar</a>
+                            <a asp-controller="OrdensServico" asp-action="Excluir" asp-route-id="@ordem.Id"
+                               class="btn btn-sm btn-danger">Excluir</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr class="fw-bold">
+                    <td colspan="3" class="text-end">Total</td>
+                    <td class="text-end">@Formatacao.Moeda(Model.Sum(o => o.Valor))</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+}

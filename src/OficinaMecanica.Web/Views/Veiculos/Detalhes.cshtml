@@ -1,0 +1,68 @@
+@model VeiculoDetalhesDto
+
+@{
+    ViewData["Title"] = "Detalhes do Veículo";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">@Model.Modelo <span class="placa ms-2">@Model.Placa</span></h2>
+    <div>
+        <a asp-controller="Veiculos" asp-action="Editar" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a>
+        <a asp-controller="Veiculos" asp-action="Index" class="btn btn-secondary">Voltar</a>
+    </div>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Ano</dt>
+            <dd class="col-sm-9">@Model.Ano</dd>
+
+            <dt class="col-sm-3">Proprietário</dt>
+            <dd class="col-sm-9">@Model.Proprietario</dd>
+
+            <dt class="col-sm-3">Total em serviços</dt>
+            <dd class="col-sm-9">@Formatacao.Moeda(Model.OrdensServico.Sum(o => o.Valor))</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-2">
+    <h4 class="mb-0">Ordens de serviço (@Model.QuantidadeOrdensServico)</h4>
+    <a asp-controller="OrdensServico" asp-action="Cadastrar" asp-route-veiculoId="@Model.Id"
+       class="btn btn-primary btn-sm">+ Nova OS para este veículo</a>
+</div>
+
+@if (!Model.OrdensServico.Any())
+{
+    <div class="alert alert-info">Este veículo ainda não possui ordens de serviço.</div>
+}
+else
+{
+    <table class="table table-sm table-striped align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Data de entrada</th>
+                <th>Descrição</th>
+                <th class="text-end">Valor</th>
+                <th class="text-end">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ordem in Model.OrdensServico)
+            {
+                <tr>
+                    <td>@Formatacao.Data(ordem.DataEntrada)</td>
+                    <td>@ordem.Descricao</td>
+                    <td class="text-end">@Formatacao.Moeda(ordem.Valor)</td>
+                    <td class="text-end text-nowrap">
+                        <a asp-controller="OrdensServico" asp-action="Editar" asp-route-id="@ordem.Id"
+                           class="btn btn-sm btn-warning">Editar</a>
+                        <a asp-controller="OrdensServico" asp-action="Excluir" asp-route-id="@ordem.Id"
+                           class="btn btn-sm btn-danger">Excluir</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

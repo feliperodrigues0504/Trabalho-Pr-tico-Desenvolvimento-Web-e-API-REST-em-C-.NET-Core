@@ -1,0 +1,55 @@
+@model EditarVeiculoViewModel
+
+@{
+    ViewData["Title"] = "Editar Veículo";
+}
+
+<div class="row">
+    <div class="col-lg-7">
+        <h2>Editar Veículo</h2>
+        <hr />
+
+        <form asp-controller="Veiculos" asp-action="Editar" asp-route-id="@Model.Id" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+            <input type="hidden" asp-for="Id" />
+
+            <div class="row">
+                <div class="col-md-5 mb-3">
+                    <label asp-for="Placa" class="form-label"></label>
+                    <input asp-for="Placa" class="form-control text-uppercase" />
+                    <div class="form-text">Padrão antigo (ABC1234) ou Mercosul (ABC1D23).</div>
+                    <span asp-validation-for="Placa" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-7 mb-3">
+                    <label asp-for="Modelo" class="form-label"></label>
+                    <input asp-for="Modelo" class="form-control" />
+                    <span asp-validation-for="Modelo" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-5 mb-3">
+                    <label asp-for="Ano" class="form-label"></label>
+                    <input asp-for="Ano" class="form-control" type="number" />
+                    <span asp-validation-for="Ano" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-7 mb-3">
+                    <label asp-for="Proprietario" class="form-label"></label>
+                    <input asp-for="Proprietario" class="form-control" />
+                    <span asp-validation-for="Proprietario" class="text-danger"></span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Salvar alterações</button>
+            <a asp-controller="Veiculos" asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

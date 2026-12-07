@@ -1,0 +1,54 @@
+@model IEnumerable<VeiculoResponseDto>
+
+@{
+    ViewData["Title"] = "Veículos";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Veículos</h2>
+    <a asp-controller="Veiculos" asp-action="Cadastrar" class="btn btn-primary">+ Novo veículo</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Nenhum veículo cadastrado.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Placa</th>
+                    <th>Modelo</th>
+                    <th>Ano</th>
+                    <th>Proprietário</th>
+                    <th class="text-center">Ordens de serviço</th>
+                    <th class="text-end">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var veiculo in Model)
+                {
+                    <tr>
+                        <td><span class="placa">@veiculo.Placa</span></td>
+                        <td>@veiculo.Modelo</td>
+                        <td>@veiculo.Ano</td>
+                        <td>@veiculo.Proprietario</td>
+                        <td class="text-center">
+                            <span class="badge bg-secondary">@veiculo.QuantidadeOrdensServico</span>
+                        </td>
+                        <td class="text-end text-nowrap">
+                            <a asp-controller="Veiculos" asp-action="Detalhes" asp-route-id="@veiculo.Id"
+                               class="btn btn-sm btn-outline-dark">Detalhes</a>
+                            <a asp-controller="Veiculos" asp-action="Editar" asp-route-id="@veiculo.Id"
+                               class="btn btn-sm btn-warning">Editar</a>
+                            <a asp-controller="Veiculos" asp-action="Excluir" asp-route-id="@veiculo.Id"
+                               class="btn btn-sm btn-danger">Excluir</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

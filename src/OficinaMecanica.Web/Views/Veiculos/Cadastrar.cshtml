@@ -1,0 +1,54 @@
+@model CadastrarVeiculoViewModel
+
+@{
+    ViewData["Title"] = "Cadastrar Veículo";
+}
+
+<div class="row">
+    <div class="col-lg-7">
+        <h2>Cadastrar Novo Veículo</h2>
+        <hr />
+
+        <form asp-controller="Veiculos" asp-action="Cadastrar" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <div class="row">
+                <div class="col-md-5 mb-3">
+                    <label asp-for="Placa" class="form-label"></label>
+                    <input asp-for="Placa" class="form-control text-uppercase" placeholder="ABC1D23" />
+                    <div class="form-text">Padrão antigo (ABC1234) ou Mercosul (ABC1D23).</div>
+                    <span asp-validation-for="Placa" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-7 mb-3">
+                    <label asp-for="Modelo" class="form-label"></label>
+                    <input asp-for="Modelo" class="form-control" placeholder="Ex.: Fiat Uno" />
+                    <span asp-validation-for="Modelo" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-5 mb-3">
+                    <label asp-for="Ano" class="form-label"></label>
+                    <input asp-for="Ano" class="form-control" type="number" placeholder="Ex.: 2020" />
+                    <span asp-validation-for="Ano" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-7 mb-3">
+                    <label asp-for="Proprietario" class="form-label"></label>
+                    <input asp-for="Proprietario" class="form-control" placeholder="Nome completo do proprietário" />
+                    <span asp-validation-for="Proprietario" class="text-danger"></span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-success">Salvar veículo</button>
+            <a asp-controller="Veiculos" asp-action="Index" class="btn btn-secondary">Voltar</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

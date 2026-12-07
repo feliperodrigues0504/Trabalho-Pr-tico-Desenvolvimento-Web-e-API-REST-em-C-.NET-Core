@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Início";
+}
+
+<div class="p-4 mb-4 bg-light rounded-3 border">
+    <h1 class="display-6 fw-bold">🔧 Oficina Mecânica</h1>
+    <p class="lead mb-0">
+        Cadastro de veículos e controle das ordens de serviço da oficina.
+    </p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h6 class="text-muted">Veículos cadastrados</h6>
+                <p class="display-6 fw-bold mb-3">@ViewBag.TotalVeiculos</p>
+                <a asp-controller="Veiculos" asp-action="Index" class="btn btn-outline-dark btn-sm">Ver veículos</a>
+                <a asp-controller="Veiculos" asp-action="Cadastrar" class="btn btn-primary btn-sm">Novo veículo</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h6 class="text-muted">Ordens de serviço</h6>
+                <p class="display-6 fw-bold mb-3">@ViewBag.TotalOrdens</p>
+                <a asp-controller="OrdensServico" asp-action="Index" class="btn btn-outline-dark btn-sm">Ver ordens</a>
+                <a asp-controller="OrdensServico" asp-action="Cadastrar" class="btn btn-primary btn-sm">Nova ordem</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h6 class="text-muted">Valor total em serviços</h6>
+                <p class="display-6 fw-bold mb-3">@Formatacao.Moeda((decimal)ViewBag.ValorTotal)</p>
+                <a href="~/swagger" target="_blank" class="btn btn-outline-secondary btn-sm">Testar a API REST</a>
+            </div>
+        </div>
+    </div>
+</div>
