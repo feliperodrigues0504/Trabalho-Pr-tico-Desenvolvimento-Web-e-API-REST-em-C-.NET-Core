@@ -5,4 +5,7 @@
     <Project Path="src/OficinaMecanica.Infrastructure/OficinaMecanica.Infrastructure.csproj" />
     <Project Path="src/OficinaMecanica.Web/OficinaMecanica.Web.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/OficinaMecanica.Tests/OficinaMecanica.Tests.csproj" />
+  </Folder>
 </Solution>
