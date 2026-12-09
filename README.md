@@ -1,5 +1,7 @@
 # 🔧 Oficina Mecânica — Trabalho Prático (C# / .NET Core)
 
+[![CI](https://github.com/feliperodrigues0504/Trabalho-Pr-tico-Desenvolvimento-Web-e-API-REST-em-C-.NET-Core/actions/workflows/ci.yml/badge.svg)](https://github.com/feliperodrigues0504/Trabalho-Pr-tico-Desenvolvimento-Web-e-API-REST-em-C-.NET-Core/actions/workflows/ci.yml)
+
 Trabalho Prático da disciplina **Desenvolvimento em C# e .NET Core** — Sistemas de Informação — UNIPAM.
 
 Solução em **.NET 10** com arquitetura em camadas, persistência em **PostgreSQL** via **Entity Framework Core (Code-First)**, interface web em **ASP.NET Core MVC (Razor)** e **API REST**.
@@ -64,6 +66,8 @@ Depois de iniciar, acesse:
 |---|---|
 | Interface Web (MVC) | http://localhost:5080 |
 | Swagger (API REST) | http://localhost:5080/swagger |
+
+> Para rodar os testes automatizados, que não precisam do PostgreSQL: `dotnet test` (detalhes na seção 8).
 
 ---
 
@@ -237,9 +241,46 @@ Todas as regras ficam nos serviços da camada **Application**, e não nos Contro
 
 ---
 
-## 8. Tecnologias
+## 8. Testes Automatizados
+
+O projeto `tests/OficinaMecanica.Tests` (xUnit) tem **97 testes**. Eles **não precisam do PostgreSQL**: usam o mesmo `AppDbContext` e os mesmos mapeamentos sobre um **SQLite em memória**, criado do zero para cada teste e já com os dados iniciais da migration (os IDs fixos da seção 3).
+
+```bash
+# a partir da raiz do repositório
+dotnet test
+```
+
+```
+tests/OficinaMecanica.Tests
+├── Apoio/        → banco SQLite em memória, WebApplicationFactory e IDs dos dados iniciais
+├── Servicos/     → regras de negócio na camada Application (VeiculoAppService, OrdemServicoAppService)
+├── Api/          → endpoints da API REST, por HTTP, com os mesmos JSON deste README
+└── Web/          → telas MVC (abrem, gravam e mostram as mensagens das regras) e Swagger
+```
+
+- **Serviços:** chamam os serviços direto, com os repositórios reais, e conferem cada regra (inclusive os limites, como o ano 1950 e o valor 0,01).
+- **API e telas:** sobem a aplicação inteira (o mesmo `Program.cs`) com `WebApplicationFactory`, trocando só o PostgreSQL pelo SQLite. Conferem os códigos 200, 201 (com o header `Location`), 204, 400 e 404. Os formulários MVC são enviados com o token antiforgery, como faz o navegador.
+
+| Regra | Serviço (`Servicos/`) | API (`Api/`) | Tela (`Web/`) |
+|---|:-:|:-:|:-:|
+| RN01 · não excluir veículo com OS | ✓ | ✓ | ✓ |
+| RN02 · ano entre 1950 e o ano atual + 1 | ✓ | ✓ | |
+| RN03 · placa válida e única | ✓ | ✓ | |
+| RN04 · valor maior que zero | ✓ | ✓ | |
+| RN05 · data de entrada não retroativa | ✓ | ✓ | ✓ |
+| RN06 · OS ligada a um veículo existente | ✓ | ✓ | |
+
+### Integração contínua (GitHub Actions)
+
+O workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) compila a solução e roda os testes a cada push na `main` e em todo pull request. O resultado aparece na aba **Actions** do GitHub e no selo do topo deste README.
+
+---
+
+## 9. Tecnologias
 
 - .NET 10 / C#
 - ASP.NET Core MVC (Razor) + Bootstrap 5
 - Entity Framework Core 10 + Npgsql (PostgreSQL)
 - OpenAPI + Swagger UI (Swashbuckle)
+- xUnit + `WebApplicationFactory` + SQLite em memória (testes automatizados)
+- GitHub Actions (integração contínua)
